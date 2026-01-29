@@ -1,0 +1,25 @@
+services:
+  spiff_service_paperless:
+    build: .
+    container_name: spiff_service_paperless
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
+    volumes:
+      - shared_output:/shared/output
+    restart: always
+    networks:
+      vlan11:
+        ipv4_address: 192.168.11.26
+      spiff_net: {}
+
+volumes:
+  shared_output:
+    external: true
+
+networks:
+  vlan11:
+    external: true
+  spiff_net:
+    external: true
